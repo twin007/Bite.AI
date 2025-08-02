@@ -1,128 +1,160 @@
-# Swigato
+# 🍽️ Bite.AI - AI-Powered Food Discovery Platform
 
-**Swigato** is a Django-based food delivery web application enhanced with **Bite.AI**, an intelligent food categorization and recommendation engine. This project is designed to simulate the operations of a modern food delivery service, complete with product listings, user authentication, restaurant browsing, and AI-driven personalization.
+Welcome to Bite.AI, an intelligent food discovery platform that uses AI to enhance your dining experience!
 
----
+## 🌟 Features
 
-## 🌟 Key Features
+- **AI-Powered Food Categorization**: Smart food recognition and categorization
+- **Personalized Recommendations**: Tailored food suggestions based on user preferences
+- **Restaurant Details**: Detailed information about restaurants and their offerings
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **User Authentication**: Secure login and signup functionality
 
-### ✅ Core Functionality:
+## 🛠️ Tech Stack
 
-* **User Signup/Login System** (`signupuser.html`, `loginuser.html`)
-* **Restaurant Listings** (`restaurant.html`)
-* **Product Browsing & Ordering** (`products.html`, `order_online.html`)
-* **Admin Interface for Product Management**
-* **JSON-Based Product Importing** (`products.json`)
-* **Dynamic Navigation Bars** (`navbar.html`, `navbar_bite.html`)
+- **Backend**: Django 4.2.6
+- **Frontend**: TailwindCSS
+- **Database**: SQLite3
+- **Authentication**: Django Auth System
+- **Static Files**: WhiteNoise
+- **Environment Management**: python-dotenv
 
-### 🤖 Bite.AI Integration:
+## 🚀 Getting Started
 
-* **Smart Categorization of Food Items** (`ai.html`)
-* Personalized food suggestions using embedded AI
-* Efficient search and filtering system
-* Ideal for enhancing customer engagement and decision-making
+### Prerequisites
 
----
+- Python 3.8 or higher
+- Git
+- pip (Python package manager)
 
-## 🚀 Tech Stack
+### Installation Steps
 
-| Layer            | Technologies               |
-| ---------------- | -------------------------- |
-| Backend          | Django 4.x                 |
-| Frontend         | HTML, Bootstrap            |
-| Database         | SQLite3                    |
-| AI Integration   | Bite.AI + FAISS embeddings |
-| Environment Mgmt | `.env` file (for secrets)  |
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/Bite.AI.git
+   cd Bite.AI
+   ```
 
----
+2. **Create and activate virtual environment**
+   ```bash
+   python -m venv venv
+   
+   # Windows
+   .\venv\Scripts\activate
+   
+   # Linux/MacOS
+   source venv/bin/activate
+   ```
 
-## 💡 Folder Structure Overview
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Create .env file**
+   ```env
+   SECRET_KEY=your_secret_key_here
+   DEBUG=True
+   ALLOWED_HOSTS=localhost 127.0.0.1
+   ```
+
+5. **Run migrations**
+   ```bash
+   python manage.py migrate
+   ```
+
+6. **Create superuser (admin)**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+7. **Start development server**
+   ```bash
+   python manage.py runserver
+   ```
+
+## 📁 Project Structure
 
 ```
-Swigato/
-├── project1/               # Django project settings
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
-├── test1/                  # Core app with all logic
-│   ├── admin.py
-│   ├── views.py
-│   ├── models.py
-│   ├── templates/
-│   │   └── test1/
-│   │       ├── home2.html
-│   │       ├── restaurant.html
-│   │       ├── order_online.html
-│   │       ├── ai.html              # Bite.AI UI
-│   │       └── ...
-│   ├── static/             # CSS/JS/Images
-│   └── documents/          # Any uploads or reports
-│
-├── media/                  # Uploaded images/files
-├── products.json           # JSON data for products
-├── requirements.txt        # Python dependencies
-└── manage.py
+Bite.AI/
+├── project1/              # Main project directory
+│   ├── settings.py        # Project settings
+│   ├── urls.py           # Main URL configuration
+│   └── wsgi.py           # WSGI configuration
+├── test1/                 # Main application
+│   ├── templates/        # HTML templates
+│   │   ├── base.html    # Base template
+│   │   ├── ai.html      # AI interface
+│   │   └── navbar.html  # Navigation component
+│   ├── models.py        # Database models
+│   ├── views.py         # View controllers
+│   └── urls.py          # Application URLs
+├── media/               # User uploaded files
+├── staticfiles/        # Static files
+├── manage.py           # Django management script
+└── requirements.txt    # Project dependencies
 ```
 
----
+## 🔒 Environment Variables
 
-## 🚪 Setup Instructions
+Required environment variables:
+- `SECRET_KEY`: Django secret key
+- `DEBUG`: Debug mode (True/False)
+- `ALLOWED_HOSTS`: List of allowed hosts
+
+## 🌐 API Routes
+
+- `/`: Home page
+- `/bite/`: AI interface
+- `/login/`: User login
+- `/signup/`: User registration
+- `/logout/`: User logout
+- `/restaurant/<id>/`: Restaurant details
+- `/admin/`: Admin interface
+
+## 📤 Deployment
+
+To deploy this project to GitHub:
 
 ```bash
-# 1. Clone the repository
-$ git clone https://github.com/mugdh04/Swigato.git
-$ cd Swigato
+# Initialize git repository
+git init
 
-# 2. Create a virtual environment
-$ python -m venv venv
-$ source venv/bin/activate    # On Windows: venv\Scripts\activate
+# Add all files to git
+git add .
 
-# 3. Install dependencies
-$ pip install -r requirements.txt
+# Commit the changes
+git commit -m "Initial commit"
 
-# 4. Run migrations
-$ python manage.py migrate
+# Add remote repository
+git remote add origin https://github.com/YOUR_USERNAME/Bite.AI.git
 
-# 5. Load sample product data (optional)
-$ python manage.py loaddata products.json
-
-# 6. Run server
-$ python manage.py runserver
+# Push to GitHub
+git branch -M main
+git push -u origin main
 ```
 
-Visit `http://127.0.0.1:8000/` to view the app.
+## 👥 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details
+
+## 🤝 Support
+
+For support, email support@bite.ai or join our Slack channel.
+
+## 🙏 Acknowledgments
+
+- Django Framework
+- TailwindCSS
+- All contributors who helped evolve this project
 
 ---
-
-## 🌐 Deployment Tips
-
-* Make sure `.env` is in `.gitignore`
-* Use `whitenoise` or `gunicorn` for production
-* Store static/media using Amazon S3 or similar services
-* Secure your secret keys and database in production
-
----
-
-## 🌍 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## 🤝 Contributors
-
-* Mugdh Kumar Sharma
-* Twinkle Kaushik
-
----
-
-## 🚀 Future Enhancements
-
-* Integrate Razorpay/Stripe for payments
-* Add real-time order tracking
-* Expand AI recommendations to include previous history
-
----
-
-For any queries or collaboration, feel free to connect via GitHub or email.
+Made with ❤️ by the Bite.AI Team

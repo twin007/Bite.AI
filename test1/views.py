@@ -9,9 +9,6 @@ from django.db.models import Q
 from .utils import process_message
 from.models import MenuItem, Product
 
-def home(request):
-    return render(request,'test1/home2.html')
-
 
 def loginuser(request):
     if request.method == 'GET':
@@ -24,7 +21,7 @@ def loginuser(request):
             return render(request,'test1/loginuser.html', {'form':AuthenticationForm(), 'error':'Invalid Credentials'})
         else:
             login(request, user)
-            return redirect('home')
+            return redirect('bite')
 
 def signupuser(request):
     if request.method == 'GET':
@@ -41,7 +38,7 @@ def signupuser(request):
                 user = User.objects.create_user(username = a, password=b)
                 user.save()
                 login(request,user)
-                return redirect('home')
+                return redirect('bite')
         else:
             # password 1 and 2 do not match
             return render(request,'test1/signupuser.html', {'form':UserCreationForm(), 'error':'Password Mismatch! Try again'})   
@@ -49,10 +46,7 @@ def signupuser(request):
 def logoutuser(request):
     if request.method == 'GET':
         logout(request)
-        return redirect('home')
-  
-def order_online(request):
-    return render(request,'test1/order_online.html')
+        return redirect('bite')
 
 def restaurant_detail(request, restaurant_id):
     restaurant = Restaurant.objects.get(id=restaurant_id)

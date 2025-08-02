@@ -22,14 +22,12 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home, name='home'),
     path('login/',views.loginuser, name='login'),
     path('signup/', views.signupuser, name='signup'),
     path('logout/', views.logoutuser, name='logout'),
-    path('swigato_online/',views.order_online, name='order_online'),
     path('restaurant/<int:restaurant_id>/', views.restaurant_detail, name='restaurant_detail'),
     path('bite/', views.categorize_food_view, name='categorize_food'),
-    path('bite.ai/',views.bite, name='bite'),
+    path('',views.bite, name='bite'),
 ]
 if settings.DEBUG:
         urlpatterns += static(settings.MEDIA_URL,
